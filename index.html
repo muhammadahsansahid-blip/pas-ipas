@@ -1,0 +1,928 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Human Body Explorer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080d18;
+  --panel: #111a2b;
+  --text: #f4f7ff;
+  --muted: #9aa8bd;
+  --cyan: #55e4df;
+  --purple: #a78bfa;
+  --line: rgba(180,202,235,.13);
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,24,.95);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  font-size: 17px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 85px 6%;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 570px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+  font-size: clamp(45px,6vw,72px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.gradient {
+  background: linear-gradient(100deg,var(--cyan),var(--purple));
+  color: transparent;
+  background-clip: text;
+}
+
+.description {
+  color: var(--muted);
+  max-width: 500px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: linear-gradient(110deg,var(--cyan),var(--purple));
+  color: #08111d;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.hero-art {
+  text-align: center;
+  font-size: 150px;
+  padding: 45px 10px;
+  border-radius: 25px;
+  background: radial-gradient(circle,#18394a,#111a2b 70%);
+  border: 1px solid var(--line);
+}
+
+.hero-art small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+}
+
+.intro {
+  background: linear-gradient(100deg,#15263a,#1a1d38);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  color: var(--muted);
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.heading p {
+  color: var(--muted);
+  max-width: 420px;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.card {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+}
+
+.emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.example {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 15px;
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.movement-card {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 15px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.movement-card span {
+  font-size: 30px;
+}
+
+.movement-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tab {
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #17343e;
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.flow-panel {
+  background: linear-gradient(120deg,#14283a,#171b34);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 28px;
+}
+
+.flow-panel p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.steps {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.step {
+  flex: 1 1 120px;
+  background: #0d1727;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 11px;
+}
+
+.step b {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 5px;
+}
+
+.quiz-section {
+  background: #101b2d;
+  max-width: none;
+}
+
+.quiz-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.quiz-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--cyan);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 5px;
+  background: #273348;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  transition: .3s;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer {
+  text-align: left;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0d1727;
+  color: white;
+  cursor: pointer;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--cyan);
+}
+
+.answer.correct {
+  background: #12332e;
+  border-color: #4cdb9a;
+}
+
+.answer.wrong {
+  background: #38202b;
+  border-color: #ff8585;
+}
+
+.quiz-feedback {
+  margin-top: 15px;
+  min-height: 25px;
+  font-size: 12px;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.quiz-controls button {
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background: #172238;
+}
+
+.quiz-controls button:last-child {
+  background: var(--cyan);
+  color: #08111d;
+  font-weight: bold;
+}
+
+.quiz-controls button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.closing {
+  text-align: center;
+}
+
+.closing p {
+  color: var(--muted);
+  max-width: 500px;
+  margin: auto;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+
+@media(max-width:750px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    font-size: 110px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    display: block;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ HUMAN BODY EXPLORER</div>
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#saraf">Sistem Saraf</a>
+    <a href="#gerak">Sistem Gerak</a>
+    <a href="#alur">Alur Gerak</a>
+    <a href="#kuis">Kuis</a>
+  </nav>
+</header>
+
+<!-- BERANDA -->
+<section class="hero" id="beranda">
+  <div>
+    <span class="eyebrow">BIOLOGY • INTERACTIVE LEARNING</span>
+    <h1>Kenali cara<br>tubuh <span class="gradient">bergerak.</span></h1>
+    <p class="description">
+      Jelajahi bagaimana sistem saraf menerima informasi,
+      mengolahnya, lalu menggerakkan tubuh melalui tulang,
+      sendi, dan otot.
+    </p>
+    <a href="#saraf" class="btn">Mulai Eksplorasi ↗</a>
+  </div>
+
+  <div class="hero-art">
+    🧠<br>🦴💪
+    <small>THE HUMAN BODY SYSTEM</small>
+  </div>
+</section>
+
+<section>
+  <div class="intro">
+    <b style="color:var(--cyan)">Bagaimana tubuh merespons?</b>
+    <p>
+      Rangsangan diterima reseptor, diproses oleh sistem saraf,
+      lalu menghasilkan respons melalui efektor seperti otot.
+    </p>
+  </div>
+</section>
+
+<!-- SISTEM SARAF -->
+<section id="saraf">
+  <div class="heading">
+    <div>
+      <span class="eyebrow">01 / NERVOUS SYSTEM</span>
+      <h2>Sistem <span class="gradient">Saraf</span></h2>
+    </div>
+    <p>
+      Sistem pengendali dan komunikasi tubuh yang menerima
+      rangsangan, mengolah informasi, serta mengatur respons.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <span class="emoji">🧠</span>
+      <h3>Otak</h3>
+      <p>
+        Pusat pengolahan informasi dan koordinasi tubuh.
+        Otak membantu berpikir, mengingat, dan mengatur
+        banyak gerakan sadar.
+      </p>
+      <div class="example">
+        Contoh: Memikirkan arah sebelum menendang bola.
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="emoji">〰️</span>
+      <h3>Sumsum Tulang Belakang</h3>
+      <p>
+        Menghubungkan otak dengan saraf tubuh dan menjadi
+        pusat beberapa gerak refleks.
+      </p>
+      <div class="example">
+        Contoh: Membantu respons cepat saat kaki menginjak benda tajam.
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="emoji">⚡</span>
+      <h3>Saraf Tepi</h3>
+      <p>
+        Menghubungkan sistem saraf pusat dengan reseptor,
+        otot, dan organ tubuh.
+      </p>
+      <div class="example">
+        Contoh: Mengirim informasi saat tangan merasakan air dingin.
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SISTEM GERAK -->
+<section id="gerak">
+  <div class="heading">
+    <div>
+      <span class="eyebrow">02 / MOVEMENT SYSTEM</span>
+      <h2>Sistem <span class="gradient">Gerak</span></h2>
+    </div>
+    <p>
+      Sistem gerak bekerja melalui kerja sama tulang,
+      sendi, dan otot.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <span class="emoji">🦴</span>
+      <h3>Tulang</h3>
+      <p>
+        Menopang dan memberi bentuk tubuh, melindungi organ
+        dalam, serta menjadi tempat melekatnya otot.
+      </p>
+      <div class="example">
+        Contoh: Tulang rusuk melindungi jantung dan paru-paru.
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="emoji">↔️</span>
+      <h3>Sendi</h3>
+      <p>
+        Menghubungkan dua tulang atau lebih dan memungkinkan
+        gerakan pada bagian tubuh tertentu.
+      </p>
+      <div class="example">
+        Contoh: Sendi lutut membantu kaki menekuk.
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="emoji">💪</span>
+      <h3>Otot</h3>
+      <p>
+        Menghasilkan gerakan melalui proses kontraksi
+        dan relaksasi.
+      </p>
+      <div class="example">
+        Contoh: Otot kaki bekerja ketika berlari.
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ALUR GERAK -->
+<section id="alur">
+  <div class="heading">
+    <div>
+      <span class="eyebrow">03 / HOW IT WORKS</span>
+      <h2>Dari rangsangan <span class="gradient">ke gerakan</span></h2>
+    </div>
+    <p>
+      Pilih jenis gerak untuk melihat perbedaan
+      gerak sadar dan gerak refleks.
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="changeMode('sadar',this)">
+      Gerak Sadar
+    </button>
+    <button class="tab" onclick="changeMode('refleks',this)">
+      Gerak Refleks
+    </button>
+  </div>
+
+  <div class="flow-panel">
+    <span class="eyebrow" id="flowTag">VOLUNTARY MOVEMENT</span>
+    <h3 id="flowTitle">Menendang Bola</h3>
+    <p id="flowDescription">
+      Gerakan direncanakan secara sadar. Otak mengolah informasi
+      yang dilihat, lalu mengirim perintah gerak menuju otot kaki.
+    </p>
+    <p id="flowExample" style="color:var(--cyan)">
+      Contoh: Melihat bola, menentukan arah, lalu mengayunkan kaki.
+    </p>
+    <div class="steps" id="flowSteps"></div>
+  </div>
+  <p style="color:var(--muted);font-size:11px">
+    Catatan: Gerak refleks tertentu diproses cepat melalui
+    sumsum tulang belakang. Otak tetap menerima informasi.
+  </p>
+</section>
+
+<!-- KUIS -->
+<section class="quiz-section" id="kuis">
+  <div class="quiz-inner">
+    <div class="heading">
+      <div>
+        <span class="eyebrow">04 / TEST YOUR KNOWLEDGE</span>
+        <h2>Uji <span class="gradient">Pemahamanmu</span></h2>
+      </div>
+      <p>
+        Jawab pertanyaan berikut untuk menguji pemahaman
+        tentang sistem saraf dan gerak.
+      </p>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-meta">
+        <span id="questionCount">PERTANYAAN 1 DARI 6</span>
+        <span id="scoreLabel">Skor: 0</span>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <h3 id="questionText"></h3>
+      <div class="answers" id="answerList"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+
+      <div class="quiz-controls">
+        <button onclick="restartQuiz()">Ulangi Kuis</button>
+        <button id="nextBtn" onclick="nextQuestion()" disabled>
+          Selanjutnya →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="closing">
+  <span class="eyebrow">KEEP EXPLORING</span>
+  <h2>Tubuh adalah sistem<br>
+    <span class="gradient">yang saling terhubung.</span>
+  </h2>
+  <p>
+    Sistem saraf mengatur dan mengoordinasikan respons,
+    sedangkan sistem gerak mewujudkannya menjadi gerakan.
+  </p>
+  <a href="#beranda" class="btn">Kembali ke Atas ↑</a>
+</section>
+
+<footer>
+  <div class="logo">✦ HUMAN BODY EXPLORER</div>
+  <p>Media Pembelajaran IPAS • Kelas X PPLG</p>
+  <p>© 2026 Digital Human Body Explorer</p>
+</footer>
+
+<script>
+/* SIMULASI GERAK */
+
+const modes = {
+  sadar: {
+    tag: 'VOLUNTARY MOVEMENT',
+    title: 'Menendang Bola',
+    description: 'Gerakan direncanakan secara sadar. Otak mengolah informasi yang dilihat, lalu mengirim perintah gerak menuju otot kaki.',
+    example: 'Contoh: Melihat bola, menentukan arah, lalu mengayunkan kaki.',
+    steps: [
+      ['01','Rangsangan','Mata melihat bola'],
+      ['02','Sensorik','Informasi menuju otak'],
+      ['03','Otak','Memproses dan menentukan gerak'],
+      ['04','Motorik','Perintah menuju otot'],
+      ['05','Efektor','Otot kaki bergerak']
+    ]
+  },
+
+  refleks: {
+    tag: 'REFLEX MOVEMENT',
+    title: 'Menarik Tangan dari Benda Panas',
+    description: 'Respons berlangsung sangat cepat. Pada refleks penarikan tertentu, sumsum tulang belakang mengatur respons sebelum otak menyadari sepenuhnya rangsangan.',
+    example: 'Contoh: Ilustrasi tangan yang segera dijauhkan dari sumber panas.',
+    steps: [
+      ['01','Rangsangan','Reseptor kulit menerima rangsang'],
+      ['02','Sensorik','Impuls menuju sumsum tulang belakang'],
+      ['03','Sumsum','Mengatur respons refleks'],
+      ['04','Motorik','Perintah menuju otot'],
+      ['05','Efektor','Otot menarik tangan']
+    ]
+  }
+};
+
+function changeMode(mode, button) {
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  const data = modes[mode];
+
+  document.getElementById('flowTag').textContent = data.tag;
+  document.getElementById('flowTitle').textContent = data.title;
+  document.getElementById('flowDescription').textContent = data.description;
+  document.getElementById('flowExample').textContent = data.example;
+
+  document.getElementById('flowSteps').innerHTML =
+    data.steps.map(step => `
+      <div class="step">
+        <b>${step[0]} / ${step[1]}</b>
+        ${step[2]}
+      </div>
+    `).join('');
+}
+
+changeMode('sadar', document.querySelector('.tab'));
+
+/* KUIS INTERAKTIF */
+
+const questions = [
+  {
+    q: 'Apa fungsi utama otak dalam sistem saraf?',
+    a: [
+      'Memompa darah',
+      'Mengolah informasi dan mengoordinasikan tubuh',
+      'Mencerna makanan',
+      'Menghasilkan sel darah'
+    ],
+    correct: 1,
+    why: 'Otak merupakan pusat pengolahan informasi dan koordinasi tubuh.'
+  },
+  {
+    q: 'Bagian sistem saraf yang menjadi pusat beberapa gerak refleks adalah ...',
+    a: [
+      'Otot',
+      'Tulang rusuk',
+      'Sumsum tulang belakang',
+      'Sendi lutut'
+    ],
+    correct: 2,
+    why: 'Sumsum tulang belakang menjadi pusat beberapa gerak refleks.'
+  },
+  {
+    q: 'Apa fungsi utama tulang?',
+    a: [
+      'Menghasilkan impuls saraf',
+      'Menopang tubuh dan melindungi organ',
+      'Mengirim hormon',
+      'Menerima cahaya'
+    ],
+    correct: 1,
+    why: 'Tulang menopang tubuh dan melindungi organ dalam.'
+  },
+  {
+    q: 'Komponen yang menghubungkan dua tulang atau lebih disebut ...',
+    a: [
+      'Sendi',
+      'Saraf tepi',
+      'Reseptor',
+      'Otak'
+    ],
+    correct: 0,
+    why: 'Sendi menghubungkan tulang dan memungkinkan gerakan tertentu.'
+  },
+  {
+    q: 'Otot menghasilkan gerakan melalui proses ...',
+    a: [
+      'Filtrasi dan difusi',
+      'Kontraksi dan relaksasi',
+      'Pencernaan dan penyerapan',
+      'Inspirasi dan ekspirasi'
+    ],
+    correct: 1,
+    why: 'Kontraksi dan relaksasi otot menghasilkan gerakan.'
+  },
+  {
+    q: 'Menendang bola setelah melihat posisi gawang termasuk ...',
+    a: [
+      'Gerak refleks',
+      'Gerak sadar',
+      'Gerak pasif',
+      'Gerak tanpa koordinasi'
+    ],
+    correct: 1,
+    why: 'Menendang bola merupakan gerak sadar karena direncanakan.'
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  answered = false;
+
+  const item = questions[current];
+
+  document.getElementById('questionCount').textContent =
+    `PERTANYAAN ${current + 1} DARI ${questions.length}`;
+
+  document.getElementById('scoreLabel').textContent = `Skor: ${score}`;
+
+  document.getElementById('progressBar').style.width =
+    `${current / questions.length * 100}%`;
+
+  document.getElementById('questionText').textContent = item.q;
+
+  document.getElementById('feedback').textContent = '';
+
+  const next = document.getElementById('nextBtn');
+  next.disabled = true;
+  next.textContent =
+    current === questions.length - 1 ? 'Lihat Hasil →' : 'Selanjutnya →';
+
+  const list = document.getElementById('answerList');
+  list.innerHTML = '';
+
+  item.a.forEach((answer,index) => {
+    const button = document.createElement('button');
+
+    button.className = 'answer';
+    button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+
+    button.onclick = () => chooseAnswer(index);
+
+    list.appendChild(button);
+  });
+}
+
+function chooseAnswer(index) {
+  if (answered) return;
+
+  answered = true;
+
+  const item = questions[current];
+  const buttons = document.querySelectorAll('.answer');
+
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+
+    if (i === item.correct) {
+      button.classList.add('correct');
+    }
+
+    if (i === index && index !== item.correct) {
+      button.classList.add('wrong');
+    }
+  });
+
+  const feedback = document.getElementById('feedback');
+
+  if (index === item.correct) {
+    score++;
+    feedback.style.color = '#65e6ad';
+    feedback.textContent = 'Benar! ' + item.why;
+  } else {
+    feedback.style.color = '#ffadad';
+    feedback.textContent = 'Belum tepat. ' + item.why;
+  }
+
+  document.getElementById('scoreLabel').textContent =
+    `Skor: ${score}`;
+
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    document.getElementById('questionCount').textContent = 'KUIS SELESAI';
+
+    document.getElementById('progressBar').style.width = '100%';
+
+    document.getElementById('questionText').textContent =
+      `Skor akhir kamu: ${score} dari ${questions.length}`;
+
+    document.getElementById('answerList').innerHTML = '';
+
+    document.getElementById('feedback').textContent =
+      score === questions.length
+      ? 'Hebat! Semua jawaban benar!'
+      : 'Bagus sudah mencoba! Pelajari kembali materi dan ulangi kuis.';
+
+    document.getElementById('nextBtn').disabled = true;
+    document.getElementById('nextBtn').textContent = 'Selesai';
+  }
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
