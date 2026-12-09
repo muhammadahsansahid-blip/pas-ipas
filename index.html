@@ -183,50 +183,6 @@
       margin-bottom: 15px;
     }
 
-    .movement-box {
-      background: var(--card);
-      border: 1px solid #203852;
-      border-radius: 15px;
-      padding: 25px;
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 25px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 11px 22px;
-      border: 1px solid var(--blue);
-      background: transparent;
-      color: var(--text);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background: var(--blue);
-      color: #07111f;
-    }
-
-    .movement-content {
-      text-align: center;
-      color: var(--muted);
-      min-height: 110px;
-    }
-
-    .movement-content h3 {
-      color: var(--blue);
-      margin-bottom: 12px;
-    }
-
     .quiz-box {
       max-width: 750px;
       margin: auto;
@@ -277,6 +233,115 @@
       font-size: 13px;
     }
 
+    /* TABEL JENIS GERAKAN */
+
+    .movement-table-wrap {
+      max-width: 1000px;
+      margin: auto;
+      overflow-x: auto;
+      border: 1px solid #203852;
+      border-radius: 15px;
+      background: var(--card);
+    }
+
+    .movement-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 12px;
+      table-layout: fixed;
+    }
+
+    .movement-table td {
+      width: 50%;
+      vertical-align: top;
+      background: #0a192b;
+      border: 1px solid #285071;
+      border-radius: 12px;
+      padding: 18px;
+      color: var(--muted);
+    }
+
+    .movement-table h3 {
+      text-align: center;
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 21px;
+    }
+
+    .movement-table .reflex-title {
+      color: #38bdf8;
+    }
+
+    .movement-table .aware-title {
+      color: #a78bfa;
+    }
+
+    .movement-illustration {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: 170px;
+      margin: 0 auto 14px;
+      object-fit: contain;
+      background: #10243b;
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .movement-table ul {
+      margin: 8px 0 12px 20px;
+    }
+
+    .movement-table p {
+      font-size: 14px;
+    }
+
+    .movement-table strong {
+      color: var(--text);
+    }
+
+    /* KELAINAN TULANG */
+
+    .bone-card .bone-illustration {
+      width: 100%;
+      height: 170px;
+      display: block;
+      object-fit: contain;
+      background: #0a192b;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+    }
+
+    .bone-note {
+      max-width: 900px;
+      margin: 25px auto 0;
+      padding: 16px 20px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      background: #10243b;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .movement-table,
+      .movement-table tbody,
+      .movement-table tr,
+      .movement-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .movement-table {
+        border-spacing: 0;
+      }
+
+      .movement-table td {
+        margin-bottom: 12px;
+      }
+    }
+
     @media (max-width: 800px) {
       .hero {
         flex-direction: column;
@@ -310,6 +375,7 @@
 <body>
 
   <!-- NAVBAR -->
+
   <header>
     <div class="logo">HUMAN BODY EXPLORER</div>
 
@@ -317,12 +383,14 @@
       <a href="#home">Beranda</a>
       <a href="#saraf">Sistem Saraf</a>
       <a href="#gerak">Sistem Gerak</a>
+      <a href="#kelainan">Kelainan Tulang</a>
       <a href="#gerakan">Jenis Gerakan</a>
       <a href="#quiz">Kuis</a>
     </nav>
   </header>
 
   <!-- HERO -->
+
   <section class="hero" id="home">
     <div class="hero-content">
       <h1>
@@ -347,6 +415,7 @@
   </section>
 
   <!-- SISTEM SARAF -->
+
   <section id="saraf">
     <h2 class="section-title">Sistem Saraf Manusia</h2>
 
@@ -403,6 +472,7 @@
   </section>
 
   <!-- SISTEM GERAK -->
+
   <section id="gerak">
     <h2 class="section-title">Sistem Gerak Manusia</h2>
 
@@ -458,49 +528,424 @@
     </div>
   </section>
 
+  <!-- KELAINAN TULANG -->
+
+  <section id="kelainan">
+    <h2 class="section-title">Kelainan pada Tulang</h2>
+
+    <p class="section-desc">
+      Kelainan tulang dapat memengaruhi bentuk, kekuatan,
+      dan kemampuan tubuh untuk bergerak.
+    </p>
+
+    <div class="grid">
+
+      <!-- SKOLIOSIS -->
+
+      <div class="card bone-card">
+        <svg class="bone-illustration"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Ilustrasi skoliosis">
+
+          <path
+            d="M120 12 C83 28 153 43 116 61 C78 80 151 93 116 111 C90 126 130 144 118 158"
+            fill="none"
+            stroke="#f3d7b5"
+            stroke-width="13"
+            stroke-linecap="round"/>
+
+          <path
+            d="M120 12 C83 28 153 43 116 61 C78 80 151 93 116 111 C90 126 130 144 118 158"
+            fill="none"
+            stroke="#38bdf8"
+            stroke-width="3"
+            stroke-dasharray="3 5"/>
+
+          <path
+            d="M75 35 Q120 20 165 35
+               M70 58 Q116 43 160 58
+               M72 82 Q116 69 158 82
+               M80 106 Q116 94 151 106
+               M91 130 Q118 121 143 130"
+            fill="none"
+            stroke="#d7e8f8"
+            stroke-width="3"
+            stroke-linecap="round"/>
+        </svg>
+
+        <h3>Skoliosis</h3>
+
+        <p>
+          Tulang belakang melengkung ke samping sehingga jika
+          dilihat dari belakang bentuknya menyerupai huruf S atau C.
+        </p>
+      </div>
+
+      <!-- KIFOSIS -->
+
+      <div class="card bone-card">
+        <svg class="bone-illustration"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Ilustrasi kifosis">
+
+          <path
+            d="M120 12 C105 35 153 44 145 68 C139 91 116 108 120 157"
+            fill="none"
+            stroke="#f3d7b5"
+            stroke-width="15"
+            stroke-linecap="round"/>
+
+          <path
+            d="M120 12 C105 35 153 44 145 68 C139 91 116 108 120 157"
+            fill="none"
+            stroke="#38bdf8"
+            stroke-width="3"
+            stroke-dasharray="3 5"/>
+
+          <path
+            d="M82 35 Q120 20 157 35
+               M88 59 Q130 42 165 59
+               M94 84 Q135 68 158 85
+               M100 109 Q126 98 145 111
+               M105 133 Q120 127 136 136"
+            fill="none"
+            stroke="#d7e8f8"
+            stroke-width="3"
+            stroke-linecap="round"/>
+        </svg>
+
+        <h3>Kifosis</h3>
+
+        <p>
+          Tulang belakang bagian atas melengkung berlebihan
+          ke belakang sehingga punggung tampak membungkuk.
+        </p>
+      </div>
+
+      <!-- LORDOSIS -->
+
+      <div class="card bone-card">
+        <svg class="bone-illustration"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Ilustrasi lordosis">
+
+          <path
+            d="M120 12 C115 38 88 48 95 73 C103 99 145 104 137 129 C133 142 125 150 120 158"
+            fill="none"
+            stroke="#f3d7b5"
+            stroke-width="15"
+            stroke-linecap="round"/>
+
+          <path
+            d="M120 12 C115 38 88 48 95 73 C103 99 145 104 137 129 C133 142 125 150 120 158"
+            fill="none"
+            stroke="#38bdf8"
+            stroke-width="3"
+            stroke-dasharray="3 5"/>
+
+          <path
+            d="M80 35 Q120 22 160 35
+               M77 61 Q115 48 155 61
+               M82 88 Q120 72 159 88
+               M89 115 Q120 104 151 115
+               M100 140 Q120 133 140 140"
+            fill="none"
+            stroke="#d7e8f8"
+            stroke-width="3"
+            stroke-linecap="round"/>
+        </svg>
+
+        <h3>Lordosis</h3>
+
+        <p>
+          Tulang belakang bagian bawah melengkung terlalu ke dalam
+          sehingga pinggang tampak lebih melengkung.
+        </p>
+      </div>
+
+      <!-- OSTEOPOROSIS -->
+
+      <div class="card bone-card">
+        <svg class="bone-illustration"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Ilustrasi tulang normal dan osteoporosis">
+
+          <circle cx="73" cy="82" r="53" fill="#d9c5a7"/>
+          <circle cx="73" cy="82" r="43" fill="#10243b"/>
+
+          <g fill="#d9c5a7">
+            <circle cx="53" cy="55" r="8"/>
+            <circle cx="83" cy="49" r="6"/>
+            <circle cx="96" cy="76" r="9"/>
+            <circle cx="63" cy="91" r="7"/>
+            <circle cx="84" cy="107" r="8"/>
+            <circle cx="47" cy="112" r="6"/>
+            <circle cx="71" cy="72" r="5"/>
+            <circle cx="49" cy="78" r="4"/>
+          </g>
+
+          <circle cx="170" cy="82" r="53" fill="#d9c5a7"/>
+          <circle cx="170" cy="82" r="43" fill="#10243b"/>
+
+          <g fill="#d9c5a7">
+            <circle cx="151" cy="54" r="3"/>
+            <circle cx="184" cy="50" r="3"/>
+            <circle cx="197" cy="77" r="3"/>
+            <circle cx="159" cy="91" r="3"/>
+            <circle cx="184" cy="108" r="3"/>
+            <circle cx="146" cy="112" r="3"/>
+            <circle cx="173" cy="73" r="3"/>
+          </g>
+
+          <text x="73" y="153"
+            text-anchor="middle"
+            fill="#eaf2ff"
+            font-size="10">Normal</text>
+
+          <text x="170" y="153"
+            text-anchor="middle"
+            fill="#eaf2ff"
+            font-size="10">Keropos</text>
+        </svg>
+
+        <h3>Osteoporosis</h3>
+
+        <p>
+          Kepadatan tulang berkurang sehingga tulang menjadi
+          lebih rapuh dan lebih mudah mengalami patah tulang.
+        </p>
+      </div>
+
+      <!-- FRAKTURA -->
+
+      <div class="card bone-card">
+        <svg class="bone-illustration"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Ilustrasi tulang mengalami fraktur">
+
+          <path
+            d="M50 72 C35 52 18 63 25 82 C30 95 45 95 57 88 L105 111 L130 91 L181 116 C198 124 216 108 203 93 C193 81 181 86 170 93 L132 71 L108 91 Z"
+            fill="#f3d7b5"
+            stroke="#d8b995"
+            stroke-width="3"/>
+
+          <path
+            d="M106 91 L119 78 L112 100 L126 91"
+            fill="none"
+            stroke="#ef6b73"
+            stroke-width="5"
+            stroke-linecap="round"/>
+
+          <path
+            d="M108 55 L128 70 M128 55 L108 70"
+            stroke="#ef6b73"
+            stroke-width="3"/>
+        </svg>
+
+        <h3>Fraktura (Patah Tulang)</h3>
+
+        <p>
+          Kondisi ketika tulang retak atau patah akibat benturan,
+          tekanan, atau cedera.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="bone-note">
+      <strong>Catatan:</strong>
+      Skoliosis, kifosis, dan lordosis berkaitan dengan perubahan
+      lengkungan tulang belakang. Osteoporosis berkaitan dengan
+      berkurangnya kepadatan tulang, sedangkan fraktura adalah
+      kondisi tulang retak atau patah.
+    </div>
+
+  </section>
+
   <!-- JENIS GERAKAN -->
+
   <section id="gerakan">
     <h2 class="section-title">Jenis Gerakan Manusia</h2>
 
     <p class="section-desc">
-      Tubuh manusia dapat melakukan gerakan sadar maupun gerakan refleks.
+      Gerakan manusia dibedakan menjadi gerak refleks dan gerak sadar.
     </p>
 
-    <div class="movement-box">
+    <div class="movement-table-wrap">
 
-      <div class="tabs">
-        <button
-          class="tab-btn active"
-          onclick="showMovement('sadar', this)"
-        >
-          Gerak Sadar
-        </button>
+      <table class="movement-table">
+        <tbody>
+          <tr>
 
-        <button
-          class="tab-btn"
-          onclick="showMovement('refleks', this)"
-        >
-          Gerak Refleks
-        </button>
-      </div>
+            <!-- KOLOM KIRI: GERAK REFLEKS -->
 
-      <div class="movement-content" id="movementContent">
-        <h3>Gerak Sadar</h3>
+            <td>
+              <h3 class="reflex-title">Gerak Refleks</h3>
 
-        <p>
-          Gerak sadar adalah gerakan yang dilakukan atas kehendak
-          sendiri dan dikendalikan oleh otak.
+              <svg class="movement-illustration"
+                viewBox="0 0 300 170"
+                role="img"
+                aria-label="Ilustrasi tangan menjauh dari benda panas">
 
-          <br><br>
+                <rect x="8" y="8"
+                  width="284" height="154"
+                  rx="12" fill="#10243b"/>
 
-          Contoh: berjalan, menulis, dan menendang bola.
-        </p>
-      </div>
+                <path
+                  d="M202 100 C195 79 203 63 216 63 C229 63 231 79 228 91 L224 111 L197 119 Z"
+                  fill="#d8a47d"
+                  stroke="#f0c5a4"
+                  stroke-width="3"/>
+
+                <path
+                  d="M205 63 C200 45 209 39 216 49 M219 61 C219 39 230 38 232 54 M231 67 C240 49 249 54 245 69"
+                  fill="none"
+                  stroke="#d8a47d"
+                  stroke-width="8"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M57 115 C75 98 88 100 100 109 L135 125 L153 117 L166 128 L146 145 L93 141 L63 133 Z"
+                  fill="#d8a47d"
+                  stroke="#f0c5a4"
+                  stroke-width="3"/>
+
+                <path
+                  d="M155 51 Q143 34 155 22 M174 51 Q166 30 179 18 M193 53 Q189 34 203 26"
+                  fill="none"
+                  stroke="#ef6b73"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M145 83 L127 67 M146 94 L122 91 M150 105 L130 113"
+                  stroke="#38bdf8"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M180 121 L180 145 M168 133 L192 133"
+                  stroke="#38bdf8"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+              </svg>
+
+              <p>
+                <strong>Pengertian:</strong>
+                Gerakan otomatis yang terjadi dengan cepat
+                tanpa disadari terlebih dahulu.
+              </p>
+
+              <p><strong>Ciri-ciri:</strong></p>
+
+              <ul>
+                <li>Terjadi secara otomatis.</li>
+                <li>Berlangsung sangat cepat.</li>
+                <li>Tidak diawali keputusan sadar.</li>
+              </ul>
+
+              <p>
+                <strong>Contoh:</strong>
+                menarik tangan dari benda panas, berkedip,
+                dan refleks lutut.
+              </p>
+            </td>
+
+            <!-- KOLOM KANAN: GERAK SADAR -->
+
+            <td>
+              <h3 class="aware-title">Gerak Sadar</h3>
+
+              <svg class="movement-illustration"
+                viewBox="0 0 300 170"
+                role="img"
+                aria-label="Ilustrasi seseorang berjalan">
+
+                <rect x="8" y="8"
+                  width="284" height="154"
+                  rx="12" fill="#10243b"/>
+
+                <circle cx="151" cy="35"
+                  r="15" fill="#e8bd9b"/>
+
+                <path
+                  d="M137 55 Q151 48 166 57 L174 101 L137 101 Z"
+                  fill="#38bdf8"/>
+
+                <path
+                  d="M140 62 L119 91 L108 87 M165 62 L184 83 L197 77"
+                  fill="none"
+                  stroke="#e8bd9b"
+                  stroke-width="9"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M143 99 L128 132 L104 145 M166 99 L184 126 L211 132"
+                  fill="none"
+                  stroke="#e8bd9b"
+                  stroke-width="11"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M93 148 L112 148 M204 136 L222 139"
+                  stroke="#eaf2ff"
+                  stroke-width="7"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M65 151 H245"
+                  stroke="#647f9c"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M48 45 L48 27 M39 36 L57 36"
+                  stroke="#a78bfa"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M246 55 L246 37 M237 46 L255 46"
+                  stroke="#a78bfa"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+              </svg>
+
+              <p>
+                <strong>Pengertian:</strong>
+                Gerakan yang dilakukan atas kehendak sendiri
+                dan dikendalikan oleh otak.
+              </p>
+
+              <p><strong>Ciri-ciri:</strong></p>
+
+              <ul>
+                <li>Dilakukan dengan kesadaran.</li>
+                <li>Dapat direncanakan terlebih dahulu.</li>
+                <li>Melibatkan proses berpikir.</li>
+              </ul>
+
+              <p>
+                <strong>Contoh:</strong>
+                berjalan, menulis, menendang bola,
+                dan mengangkat tangan.
+              </p>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
 
     </div>
   </section>
 
   <!-- KUIS -->
+
   <section id="quiz">
     <h2 class="section-title">Kuis Pengetahuan</h2>
 
@@ -638,10 +1083,9 @@
   </section>
 
   <!-- FOOTER -->
+
   <footer>
-    <p>
-      Digital Human Body Explorer
-    </p>
+    <p>Digital Human Body Explorer</p>
 
     <p>
       Media Pembelajaran - Sistem Saraf dan Gerak Manusia
@@ -649,56 +1093,6 @@
   </footer>
 
   <script>
-
-    // FITUR GERAK SADAR DAN REFLEKS
-
-    function showMovement(type, button) {
-
-      const content = document.getElementById("movementContent");
-
-      const buttons = document.querySelectorAll(".tab-btn");
-
-      buttons.forEach(btn => {
-        btn.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      if (type === "sadar") {
-
-        content.innerHTML = `
-          <h3>Gerak Sadar</h3>
-
-          <p>
-            Gerak sadar adalah gerakan yang dilakukan atas kehendak
-            sendiri dan dikendalikan oleh otak.
-
-            <br><br>
-
-            Contoh: berjalan, menulis, dan menendang bola.
-          </p>
-        `;
-
-      } else {
-
-        content.innerHTML = `
-          <h3>Gerak Refleks</h3>
-
-          <p>
-            Gerak refleks adalah gerakan otomatis yang terjadi
-            dengan cepat tanpa disadari terlebih dahulu.
-
-            <br><br>
-
-            Contoh: menarik tangan saat menyentuh benda panas
-            dan berkedip ketika ada benda mendekati mata.
-          </p>
-        `;
-
-      }
-
-    }
-
 
     // FITUR KUIS
 
